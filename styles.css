@@ -256,10 +256,10 @@ a{color:inherit}
 .lp-gallery-intro > p { margin: 0 0 .36rem; font: 400 1.04rem/1.6 var(--sans,sans-serif); color: #515b51; }
 .lp-gallery { display: grid; grid-template-columns: 1.05fr .72fr .97fr; grid-template-rows: repeat(2, minmax(0,1fr)); height: clamp(22rem,37vw,36rem); gap: clamp(.4rem,1vw,.9rem); }
 .lp-gallery-tile { position: relative; isolation: isolate; display: block; overflow: hidden; border-radius: 2px; background: #d7ccbb; }
-.lp-gallery-tile:first-child { grid-area: 1 / 1 / 3 / 2; }
-.lp-gallery-tile:nth-child(2) { grid-area: 1 / 2 / 2 / 3; }
-.lp-gallery-tile:nth-child(3) { grid-area: 2 / 2 / 3 / 3; }
-.lp-gallery-tile:nth-child(4) { grid-area: 1 / 3 / 3 / 4; }
+.lp-gallery > .lp-gallery-tile:first-child { grid-area: 1 / 1 / 3 / 2; }
+.lp-gallery > .lp-gallery-tile:nth-child(2) { grid-area: 1 / 2 / 2 / 3; }
+.lp-gallery > .lp-gallery-tile:nth-child(3) { grid-area: 2 / 2 / 3 / 3; }
+.lp-gallery > .lp-gallery-tile:nth-child(4) { grid-area: 1 / 3 / 3 / 4; }
 .lp-gallery-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .lp-gallery-tile:is(:hover,:focus-visible) img { transform: scale(1.04); }
 .lp-enlarge { position: absolute; inset-inline-end: .65rem; bottom: .65rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; background: rgb(20 28 21 / 58%); border: 1px solid rgb(255 255 255 / 60%); border-radius: 50%; color: white; font: 400 1.5rem/1 var(--sans,sans-serif); }
@@ -271,6 +271,25 @@ a{color:inherit}
 .lp-lightbox .lp-lightbox-close { position: absolute; top: .65rem; inset-inline-end: .65rem; z-index: 1; background: rgb(18 28 20 / 82%); }
 .lp-lightbox-bar { display: flex; align-items: center; gap: .8rem; justify-content: space-between; padding: .65rem 1rem; }
 .lp-lightbox-caption { text-align: center; font: 500 1.02rem/1.45 var(--sans,sans-serif); margin: 0; }
+/* Additional photographs sit below the four cover images. */
+.lp-album-more { margin-top: 1.45rem; }
+.lp-album-more summary { display: flex; align-items: center; justify-content: center; gap: .6rem; list-style: none; cursor: pointer; width: fit-content; margin-inline: auto; min-height: 46px; padding: .54rem 1.3rem; border: 1px solid #919787; border-radius: 2rem; color: var(--ink); font: 550 1rem/1.45 var(--sans); }
+.lp-album-more summary::-webkit-details-marker { display: none; }
+.lp-album-more summary:hover { background: #ebe9dd; }
+.lp-album-more summary svg { width: 18px; height: 18px; }
+.lp-album-more:not([open]) .lp-album-collapse, .lp-album-more[open] .lp-album-expand { display: none; }
+.lp-album-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.45rem, 1vw, .85rem); margin-top: 1.5rem; }
+.lp-album-grid .lp-gallery-tile { aspect-ratio: 4 / 3; }
+.lp-lightbox { width: min(64rem,calc(100% - 2rem)); }
+.lp-lightbox-photo { width: 100%; height: min(72dvh, 49rem); touch-action: pan-y pinch-zoom; }
+.lp-lightbox-bar button { flex: none; }
+.lp-lightbox-meta { text-align: center; }
+.lp-lightbox-position { display: block; font: 400 .85rem/1.4 var(--sans); color: #d0d3c5; margin-top: .12rem; }
+@media(max-width: 780px) { .lp-album-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media(max-width: 520px) {
+ .lp-album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .lp-lightbox-photo { height: min(67dvh, 36rem); }
+}
 .lp-contact { background: #23392f; color: #f5f1e6; padding-top: clamp(3.9rem,7.1vw,6.6rem); }
 .lp-contact-main { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.75rem,6.2vw,6.2rem); padding-bottom: clamp(3.25rem,6.6vw,5.75rem); }
 .lp-contact .lp-label { color: #e7b394; }
@@ -301,7 +320,7 @@ a{color:inherit}
   .lp-gallery-intro { display: block; }
   .lp-gallery-intro > p { margin-top: .95rem; }
   .lp-gallery { grid-template: repeat(2,1fr) / repeat(2,minmax(0,1fr)); gap: .48rem; height: auto; }
-  .lp-gallery .lp-gallery-tile { grid-area: auto; aspect-ratio: 1.04; }
+  .lp-gallery > .lp-gallery-tile:nth-child(n) { grid-area: auto; aspect-ratio: 1.04; }
   .lp-enlarge { width: 1.85rem; height: 1.85rem; bottom: .4rem; inset-inline-end: .4rem; }
   .lp-contact-main { grid-template-columns: 1fr; gap: 2.1rem; }
   .lp-contact-details { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.45rem 1rem; }

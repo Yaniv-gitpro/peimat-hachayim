@@ -96,19 +96,21 @@
   const tiles = Array.from(gallery.querySelectorAll('.lp-gallery-tile'));
   const photo = dialog.querySelector('.lp-lightbox-photo');
   const caption = dialog.querySelector('.lp-lightbox-caption');
+  const position = dialog.querySelector('.lp-lightbox-position');
   let current = 0;
   let trigger = null;
+  let touchOrigin = null;
 
   function display(index) {
     current = (index + tiles.length) % tiles.length;
     const tile = tiles[current];
-    const thumbnail = tile.querySelector('img');
-    photo.src = thumbnail.currentSrc || thumbnail.src;
-    photo.alt = thumbnail.alt;
+    photo.src = tile.href;
+    photo.alt = tile.querySelector('img').alt;
     caption.textContent = tile.dataset.caption;
+    position.textContent = (current + 1) + ' מתוך ' + tiles.length;
   }
 
-  gallery.addEventListener('click', (event) => {
+  gallery.addEventListener('click', event => {
     const tile = event.target.closest('.lp-gallery-tile');
     if (!tile || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -120,15 +122,29 @@
   dialog.querySelector('.lp-lightbox-close').addEventListener('click', () => dialog.close());
   dialog.querySelector('.lp-gallery-back').addEventListener('click', () => display(current - 1));
   dialog.querySelector('.lp-gallery-next').addEventListener('click', () => display(current + 1));
-  dialog.addEventListener('keydown', (event) => {
+  dialog.addEventListener('keydown', event => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
     event.preventDefault();
     display(current + (event.key === 'ArrowLeft' ? 1 : -1));
   });
-  dialog.addEventListener('click', (event) => {
+  photo.addEventListener('touchstart', event => {
+    touchOrigin = event.touches.length === 1 ? event.changedTouches[0] : null;
+  }, {passive: true});
+  photo.addEventListener('touchend', event => {
+    if (!touchOrigin) return;
+    const dx = event.changedTouches[0].clientX - touchOrigin.clientX;
+    const dy = event.changedTouches[0].clientY - touchOrigin.clientY;
+    touchOrigin = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.4 * Math.abs(dy)) {
+      display(current + (dx > 0 ? 1 : -1));
+    }
+  }, {passive: true});
+  photo.addEventListener('touchcancel', () => { touchOrigin = null; }, {passive: true});
+  dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    touchOrigin = null;
     if (trigger) trigger.focus({ preventScroll: true });
   });
 })();
